@@ -1,0 +1,79 @@
+### REGISTRAR USUARIO (tintin)
+POST http://localhost:3005/usuario/registrar
+Content-Type: application/json
+
+{
+  "nombre": "Pedro",
+  "apellido": "Gomez",
+  "email": "pedro@test.com",
+  "dni": "10000000",
+  "password": "password123",
+  "telefono": "987654321",
+  "direccion": "Av. Principal 101",
+  "ciudad": "Lima",
+  "imagen": null
+}
+###
+
+### LOGIN DE USUARIO (tintin)
+POST http://localhost:3005/usuario/login
+Content-Type: application/json
+
+{
+  "email": "pedro@test.com",
+  "password": "password123"
+}
+###
+
+### LISTAR USUARIOS (CRUD)
+GET http://localhost:3005/usuario
+
+###
+
+### OBTENER UN USUARIO POR ID (CRUD)
+GET http://localhost:3005/usuario/1
+
+###
+
+### CREAR USUARIO (CRUD - Debe fallar si ya existe el DNI/email)
+POST http://localhost:3005/usuario
+Content-Type: application/json
+
+{
+  "nombre": "Aiden Gamer",
+  "apellido": "RADO",
+  "email": "aiden@example.com",
+  "dni": "7264565",
+  "password": "AidenGames",
+  "telefono": "969750401",
+  "direccion": "Av. Gamer 123",
+  "ciudad": "Lima",
+  "admin": false
+}
+
+###
+
+### ACTUALIZAR DATOS BÁSICOS DEL USUARIO (CRUD)
+PUT http://localhost:3005/usuario
+Content-Type: application/json
+
+{
+  "id": 1,
+  "nombre": "Aiden Gamer Updated",
+  "apellido": "Client Updated",
+  "telefono": "999888777",
+  "direccion": "Av. Gamer 456",
+  "ciudad": "Lima"
+}
+
+###
+
+### CAMBIAR CONTRASEÑA (Endpoint CRUD)
+PUT http://localhost:3005/usuario/1/password
+Content-Type: application/json
+
+{
+  "passwordActual": "password123",
+  "passwordNueva": "NuevoPass123"
+} 
+###
